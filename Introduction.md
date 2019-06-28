@@ -1,11 +1,13 @@
-MQTT
-  一个基于swoole的异步mqtt 客户端库，可用于接收或者发送mqtt协议的消息。
-  支持QoS 0、QoS 1、QoS 2。支持MQTT 3.1和3.1.1版本.
+# MQTT
+```
+一个基于swoole的异步mqtt 客户端库，可用于接收或者发送mqtt协议的消息。支持QoS 0、QoS 1、QoS 2。支持MQTT 3.1和3.1.1版本.
+```
 
-安装
+## 1.安装
 composer require pheicloud/pheimqtt
 
-接口
+## 2.接口
+```
 Client::__construct()
 Client::connect()
 Client::reconnect()
@@ -18,8 +20,10 @@ callback onConnect
 callback onMessage
 callback onError
 callback onClose
+```
+### 2.1 初始化
 __construct (string $host, int $port, [array $options])
-
+```
 创建一个mqtt客户端实例.
 $host 服务地址.
 $port 端口.
@@ -42,16 +46,17 @@ resubscribe : 当连接异常断开并重连后，是否重新订阅之前的主
 bindto 用来指定本地以哪个ip和端口向Broker发起连接，默认值为' '
 ssl ssl选项，默认是 false，如果设置为true，则以ssl方式连接。同时支持传入ssl上下文数组，用来配置本地证书等，ssl上下文参考 https://wiki.swoole.com/wiki/page/p-client_setting.html
 debug 是否开启debug模式，debug模式可以输出与Broker通讯的详细信息，默认为false
+```
 
+### 2.2 连接服务
 connect()
-连接服务
 
+### 2.3 重新连接服务
 reconnect()
-重新连接服务
 
+### 2.4 向某个主题发布一条消息
 publish(String $topic, String $content, [array $options], [callable $callback])
-向某个主题发布一条消息
-
+```
 $topic 主题
 $message 消息
 $options 选项数组，包括
@@ -59,10 +64,11 @@ qos QoS等级，默认0
 retain retain 标记，默认false
 dup 重发标志，默认false
 $callback 回调函数，当发生错误时或者发布成功时触发, 是异常对象，当没有错误发生时 $exception 为null，下同.
+```
 
+### 2.5 订阅一个主题或者多个主题
 subscribe(mixed $topic, [array $options], [callable $callback])
-订阅一个主题或者多个主题
-
+```
 $topic 是一个字符串(订阅一个主题)或者数组(订阅多个主题)， 当订阅多个主题时，$topic是主题是key，QoS为值的数组，例如array('topic1'=> 0, 'topic2'=> 1)
 $options 订阅选项数组，包含以下设置:
 qos QoS等级, 默认 0
@@ -71,34 +77,46 @@ exception 异常对象，无错误发生时它是null，下同
 granted 订阅结果数组，类似 array('topic' => 'qos', 'topic' => 'qos') 其中:
 topic 是订阅的主题
 qos Broker接受的QoS等级
+```
 
-
+### 2.6 取消订阅
 unsubscribe(mixed $topic, [callable $callback])
-取消订阅
-
+```
 $topic 是一个字符串或者字符串数组，类似array('topic1', 'topic2')
 $callback - function (\Exception $e), 成功或者失败时触发的回调
-
-
+```
+### 2.7 断开连接
 disconnect()
+```
 正常断开与Broker的连接， DISCONNECT报文会被发送到Broker.
-
+```
+### 2.8 关闭
 close()
+```
 强制断开与Broker的连接，不会发送DISCONNECT报文给Broker.
-
+```
+### 2.9 回调
 callback onConnect(Client $mqtt)
+```
 当与Broker连接建立完毕后触发。这时候已经收到了Broker的CONNACK 报文
-
+```
+### 2.10 信息回调
 callback onMessage(String $topic, String $content, Client $mqtt)
 function (topic, message, packet) {}
-
+```
 当客户端收到Publish报文时触发
-
 $topic 收到的主题
 $content 收到的消息内容
 $mqtt mqtt客户端实例
+```
+### 2.11 错误回调
 callback onError(\Exception $exception)
+```
 当连接发生某种错误时触发.
+```
 
+### 2.12 关闭回调
 callback onClose()
+```
 当连接关闭时触发，无论是客户端主动关闭还是服务端关闭都会触发onClose.
+```
