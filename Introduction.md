@@ -1,5 +1,6 @@
 MQTT
-一个基于swoole的异步mqtt 客户端库，可用于接收或者发送mqtt协议的消息。支持QoS 0、QoS 1、QoS 2。支持MQTT 3.1和3.1.1版本.
+  一个基于swoole的异步mqtt 客户端库，可用于接收或者发送mqtt协议的消息。
+  支持QoS 0、QoS 1、QoS 2。支持MQTT 3.1和3.1.1版本.
 
 安装
 composer require pheicloud/pheimqtt
@@ -18,14 +19,11 @@ callback onMessage
 callback onError
 callback onClose
 __construct (string $host, int $port, [array $options])
+
 创建一个mqtt客户端实例.
-
 $host 服务地址.
-
 $port 端口.
-
 $options 客户端选项数组，可以设置以下选项：
-
 keepalive: 默认50秒，设置成0代表禁用
 client_id: 客户端id，如果没设置默认是 "workerman-mqtt-client-".mt_rand()
 protocol_name: 协议名，MQTT(3.1.1版本)或者 MQIsdp(3.1版本)，默认是MQTT
@@ -44,6 +42,7 @@ resubscribe : 当连接异常断开并重连后，是否重新订阅之前的主
 bindto 用来指定本地以哪个ip和端口向Broker发起连接，默认值为' '
 ssl ssl选项，默认是 false，如果设置为true，则以ssl方式连接。同时支持传入ssl上下文数组，用来配置本地证书等，ssl上下文参考 https://wiki.swoole.com/wiki/page/p-client_setting.html
 debug 是否开启debug模式，debug模式可以输出与Broker通讯的详细信息，默认为false
+
 connect()
 连接服务
 
@@ -60,6 +59,7 @@ qos QoS等级，默认0
 retain retain 标记，默认false
 dup 重发标志，默认false
 $callback 回调函数，当发生错误时或者发布成功时触发, 是异常对象，当没有错误发生时 $exception 为null，下同.
+
 subscribe(mixed $topic, [array $options], [callable $callback])
 订阅一个主题或者多个主题
 
@@ -71,11 +71,15 @@ exception 异常对象，无错误发生时它是null，下同
 granted 订阅结果数组，类似 array('topic' => 'qos', 'topic' => 'qos') 其中:
 topic 是订阅的主题
 qos Broker接受的QoS等级
+
+
 unsubscribe(mixed $topic, [callable $callback])
 取消订阅
 
 $topic 是一个字符串或者字符串数组，类似array('topic1', 'topic2')
 $callback - function (\Exception $e), 成功或者失败时触发的回调
+
+
 disconnect()
 正常断开与Broker的连接， DISCONNECT报文会被发送到Broker.
 
